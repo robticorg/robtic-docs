@@ -23,6 +23,7 @@ export const PRODUCTS: Product[] = [
             { title: 'Robtic Staff', pages: ['discord/staff/index', 'discord/staff/setup', 'discord/staff/points'] },
             { title: 'Robtic Ticket', pages: ['discord/ticket/index', 'discord/ticket/panels', 'discord/ticket/transcripts', 'discord/ticket/lifecycle', 'discord/ticket/commands'] },
             { title: 'More bots', pages: ['discord/guard', 'discord/voice'] },
+            { title: 'Robtic AI', pages: ['discord/ai'] },
         ],
     },
     {
