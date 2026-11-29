@@ -50,33 +50,52 @@ summary.
 
 ## In Discord
 
-On servers where Robtic AI is open, members can ask it questions in Discord too. **Robtic System** answers.
+On servers where Robtic AI is open, it works in Discord too. **Robtic System** answers, in two ways. Set both up in **Robtic System → Robtic AI**.
 
-Turn it on in **Robtic System → Robtic AI**:
+### 🤖 Agent: for your staff
+
+The agent reads your server the way Robtic AI does in the dashboard:
+
+- numbers, channels, roles and bot settings;
+- these docs.
+
+It can't change anything. Anyone who can read the channel sees its answers, so use a staff channel.
 
 | Setting | |
 |---|---|
-| **AI channel** | Every message there is a question. Threads count for their channel. Messages that start with the command prefix stay commands. |
-| **Prefix** | A message starting with this is a question, e.g. `?ask how do levels work`. |
-| **Answer when mentioned** | Mentioning @Robtic System asks it. |
-| **Who can ask** | The roles that can ask. Nobody can until you pick at least one. |
-| **Answers per member per day** | 20 by default (1–200), in any 24 hours. Each member can also ask at most 3 times in 10 minutes. |
-| **Server instructions** | Style and topic, e.g. "Answer about our Minecraft server; keep it friendly." They can't change Robtic's rules. |
+| **Agent channel** | Every message there is a question. Threads count for their channel. Messages that start with the command prefix stay commands. |
+| **Prefix** | A message starting with this asks the agent anywhere, e.g. `?ask how do levels work`. It can't be the same as the command prefix. |
+| **Answer when mentioned** | Mentioning @Robtic System asks the agent (except in the chatbot's channel). |
+| **Who can ask** | The roles that can ask, e.g. your staff roles. Nobody can until you pick at least one. |
+| **Server instructions** | Style and topic, e.g. "Answer about our Minecraft server." They can't change Robtic's rules. |
 
-How a question goes:
+**There's no limit per person.** Everyone with an agent role shares the server's daily and weekly allowance, so a team of any size can use it. The **📊 Server: N% of today used** button under each answer shows how much is left.
+
+### 🎭 Chatbot: for fun
+
+The chatbot chats and jokes with your members, with the **name** and **personality** you give it, e.g. "a sarcastic gamer who loves memes". It **can't see anything** about your server: no numbers, members, channels or settings.
+
+| Setting | |
+|---|---|
+| **Chatbot channel** | Every message there goes to the chatbot. Use a different channel from the agent's. |
+| **Name** and **Personality** | How it introduces itself and talks. Robtic's safety rules always come first. |
+| **Who can chat** | The roles that can chat. Pick your members role for everyone. |
+| **Answers per member per day** | 20 by default (1–200), in any 24 hours. Each member can also send at most 3 in 10 minutes. |
+
+### How a question goes
 
 1. Robtic System replies **🤔 Thinking…**.
 2. It edits that message into the answer, with two buttons:
-   - **💬 N answers left today**: press it to see your own count, privately;
+   - the usage button: the server's share for the agent, or your own answers left for the chatbot;
    - **❓ FAQ**: opens Robtic Support.
-3. Over the limit, you get one short line saying when you can ask again, then it stays quiet until then.
+3. Over a limit, you get one short line saying when you can ask again, then it stays quiet until then.
 
-In Discord it **only answers**:
+In Discord:
 
-- It looks up your server's numbers, the top members, these docs and its how-to notes.
-- It never shows channel lists, roles, bot settings, warnings or moderation history.
-- An answer can never ping anyone: no @everyone, roles or members.
-- It remembers only your last few questions in that channel, for 30 minutes.
+- An answer can never ping anyone (no @everyone, roles or members).
+- Only robtic.org links stay clickable.
+- It remembers only your last few messages in that channel, for 30 minutes.
+- It never shows warnings or moderation history.
 
 ## Privacy
 
