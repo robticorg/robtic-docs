@@ -1,6 +1,6 @@
 ---
 title: Robtic AI
-description: Ask questions about your server in the dashboard. In testing on a few servers.
+description: Ask questions about your server in the dashboard or in Discord. In testing on a few servers.
 ---
 
 **Robtic AI** answers questions about your server right in the Discord dashboard: how active it was, who your most
@@ -48,7 +48,37 @@ Each person has a daily and a weekly allowance, shown under the message box ("Yo
 used up, it says when more is available. A chat remembers its last 30 messages word for word, and older ones as a
 summary.
 
+## In Discord
+
+On servers where Robtic AI is open, members can ask it questions in Discord too. **Robtic System** answers.
+
+Turn it on in **Robtic System → Robtic AI**:
+
+| Setting | |
+|---|---|
+| **AI channel** | Every message there is a question. Threads count for their channel. Messages that start with the command prefix stay commands. |
+| **Prefix** | A message starting with this is a question, e.g. `?ask how do levels work`. |
+| **Answer when mentioned** | Mentioning @Robtic System asks it. |
+| **Who can ask** | The roles that can ask. Nobody can until you pick at least one. |
+| **Answers per member per day** | 20 by default (1–200), in any 24 hours. Each member can also ask at most 3 times in 10 minutes. |
+| **Server instructions** | Style and topic, e.g. "Answer about our Minecraft server; keep it friendly." They can't change Robtic's rules. |
+
+How a question goes:
+
+1. Robtic System replies **🤔 Thinking…**.
+2. It edits that message into the answer, with two buttons:
+   - **💬 N answers left today**: press it to see your own count, privately;
+   - **❓ FAQ**: opens Robtic Support.
+3. Over the limit, you get one short line saying when you can ask again, then it stays quiet until then.
+
+In Discord it **only answers**:
+
+- It looks up your server's numbers, the top members, these docs and its how-to notes.
+- It never shows channel lists, roles, bot settings, warnings or moderation history.
+- An answer can never ping anyone: no @everyone, roles or members.
+- It remembers only your last few questions in that channel, for 30 minutes.
+
 ## Privacy
 
-Robtic AI reads counts and settings, not what your members write. Your chats are saved so you can come back to them,
+Robtic AI reads counts and settings, not what your members write (in Discord, only the question it's asked). Your chats are saved so you can come back to them,
 and you can delete any chat at any time.
