@@ -7,6 +7,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statS
 import { dirname, join, relative } from 'node:path';
 import { Marked, type Tokens } from 'marked';
 import { PRODUCTS } from './src/nav.ts';
+import { sectionsOf } from './src/sections.ts';
 import { docPage, homePage, ORIGIN, urlOf, type Heading, type PageMeta } from './src/layout.ts';
 import { discordPreview, highlightRrl, pluginName, settingsPreview } from './src/rrl.ts';
 
@@ -130,6 +131,8 @@ function build(): string[] {
     cpSync(PUBLIC, DIST, { recursive: true });
 
     const index: Array<{ t: string; u: string; s: string; h: string[]; x: string }> = [];
+    // Robtic AI's meaning-based search: every section's full text (search.json only has each page's first 600 characters).
+    const full: Array<{ t: string; u: string; s: string; h: string; x: string }> = [];
     for (const page of pages) {
         const { html, headings } = render(page, problems, known);
         const i = order.indexOf(page.path);
@@ -142,10 +145,14 @@ function build(): string[] {
         mkdirSync(dirname(file), { recursive: true });
         writeFileSync(file, out);
         const product = PRODUCTS.find((pr) => page.path.startsWith(`${pr.key}/`));
+        if (page.path !== 'index') {
+            for (const sec of sectionsOf(page.body)) if (sec.text) full.push({ t: page.title, u: sec.id ? `${page.url}#${sec.id}` : page.url, s: product?.title ?? '', h: sec.heading, x: sec.heading ? sec.text : `${page.description} ${sec.text}`.trim() });
+        }
         if (page.path !== 'index') index.push({ t: page.title, u: page.url, s: product?.title ?? '', h: headings.map((h) => h.text), x: `${page.description} ${plain(page.body)}`.slice(0, 600) });
     }
 
     writeFileSync(join(DIST, 'search.json'), JSON.stringify(index));
+    writeFileSync(join(DIST, 'search-full.json'), JSON.stringify(full));
     writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${ORIGIN}${p.url}</loc></url>`).join('\n')}\n</urlset>\n`);
     writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
     const notFound: Page = { path: '404', url: '/404', title: 'Page not found', description: 'This page doesn’t exist (any more). Search the docs, or start from a product below.', body: '' };
