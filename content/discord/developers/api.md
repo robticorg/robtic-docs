@@ -3,6 +3,8 @@ title: Developers API
 description: Let your own bot use Robtic’s bots on your server — turn on Developer Mode, make a key, call the API.
 ---
 
+**Note**: The Developers API is coming soon. This page shows how it will work; the Developers section on your server’s page says “Soon” until it opens.
+
 The Developers API lets your own bot or app work with Robtic’s bots on **your** server. For example, your bot can
 give staff points when someone wins an event, or show the staff leaderboard on your website.
 

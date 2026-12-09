@@ -3,6 +3,8 @@ title: Robtic Staff API
 description: Every Robtic Staff endpoint — staff list, points, history, giving points and the leaderboard.
 ---
 
+**Note**: The Developers API is coming soon. These endpoints open with it.
+
 Base address: `https://robtic.org/discord/api/staff/v1` — send `Authorization: Bearer rbt_…` with every request.
 Make the key first: [Developers API](/discord/developers/api).
 
