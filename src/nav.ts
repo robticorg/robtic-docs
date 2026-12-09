@@ -24,6 +24,7 @@ export const PRODUCTS: Product[] = [
             { title: 'Robtic Ticket', pages: ['discord/ticket/index', 'discord/ticket/panels', 'discord/ticket/transcripts', 'discord/ticket/lifecycle', 'discord/ticket/commands'] },
             { title: 'More bots', pages: ['discord/guard', 'discord/voice'] },
             { title: 'Robtic AI', pages: ['discord/ai'] },
+            { title: 'Developers', pages: ['discord/developers/api', 'discord/developers/staff'] },
         ],
     },
     {
