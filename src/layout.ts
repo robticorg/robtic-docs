@@ -58,7 +58,13 @@ function shell(meta: PageMeta, body: string, opts: { product: Product | null; bo
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(meta.description)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${ORIGIN}/assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Robtic">
+<meta property="og:image" content="https://robtic.org/rl/robtic/og/card-docs.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Robtic Docs: guides for everything on Robtic">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070b14">
 <link rel="icon" href="/assets/logo.png">
 <link rel="preload" href="/assets/assistant.ttf" as="font" type="font/ttf" crossorigin>
